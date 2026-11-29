@@ -34,10 +34,15 @@ cd .. && npm run build:client
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls globals` resolves to 17.14.0
-- [ ] Lint passes with no new errors
-- [ ] `npm run build:client` succeeds from the repo root
-- [ ] The ESLint toolchain versions are internally consistent (`eslint`,
+- [x] `cd client && npm ls globals` resolves to 17.14.0
+- [x] Lint passes with no new errors
+- [x] `npm run build:client` succeeds from the repo root
+- [x] The ESLint toolchain versions are internally consistent (`eslint`,
       `@eslint/js`, `eslint-plugin-vue`, `globals`)
 
 - **Effort**: Small | **Risk**: Low (dev dependency; verified by lint + build)
+
+## Resolution - 2026-11-29
+
+- `globals` 17.13.0 -> **17.14.0**, in one commit with the `eslint` bump.
+  Client lint, 203 unit tests, the build and 79 E2E tests pass.

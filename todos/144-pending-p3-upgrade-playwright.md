@@ -38,9 +38,14 @@ rather than assuming it.
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls @playwright/test` resolves to 1.65.1
-- [ ] `npm run test:e2e` passes against a freshly built client
+- [x] `cd client && npm ls @playwright/test` resolves to 1.65.1
+- [x] `npm run test:e2e` passes against a freshly built client
 - [ ] CI test job passes on the tag release carrying the bump
-- [ ] Only `client/package.json` and `client/package-lock.json` change for the package itself
+- [x] Only `client/package.json` and `client/package-lock.json` change for the package itself
 
 - **Effort**: Small | **Risk**: Low (dev dependency; E2E suite is the gate)
+
+## Progress - 2026-11-29
+
+- `@playwright/test` -> **1.65.1**; all 79 E2E tests pass on its Chromium build.
+- **Remaining:** the CI test job on the tag release that carries this bump.

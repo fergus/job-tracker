@@ -52,10 +52,21 @@ Manual checks worth doing beyond the test suite:
 
 ## Acceptance Criteria
 
-- [ ] `npm ls openai` reports 7.65.0 in **both** `server/` and `client/`
-- [ ] `cd server && npm test` passes
-- [ ] `npm run build:client` succeeds from the repo root
+- [x] `npm ls openai` reports 7.65.0 in **both** `server/` and `client/`
+- [x] `cd server && npm test` passes
+- [x] `npm run build:client` succeeds from the repo root
 - [ ] One document generation completes against a real application record
-- [ ] Only the four package/lock files for the bump are changed
+- [x] Only the four package/lock files for the bump are changed
 
 - **Effort**: Small | **Risk**: Low–Medium (SDK minor; exercised by tests and the generation path)
+
+## Progress - 2026-11-29
+
+- `openai` -> **7.65.0** in `server/` and `client/`. 607 server tests, 79 E2E
+  tests, the client build and the Docker build pass.
+  `server/test/mcp-contract.test.js` runs the real SDK against a fake model
+  server.
+- **Remaining:** one document generation against a real record. There was no
+  `OPENAI_API_KEY` in the shell.
+- Only `server/services/extraction.js` imports `openai` (generation reuses its
+  client). Nothing in `client/` imports it, so that dependency looks removable.
