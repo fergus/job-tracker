@@ -54,11 +54,17 @@ which run against a built client.
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls vite` resolves to 8.4.0 with no duplicate nested copy
-- [ ] `npm run build:client` succeeds from the repo root
-- [ ] `npm run dev:client` still proxies `/api` to `localhost:3000`
-- [ ] `cd client && npm run test:e2e` passes with no CSP console errors
-- [ ] Only `client/package.json` and `client/package-lock.json` change for the
+- [x] `cd client && npm ls vite` resolves to 8.4.0 with no duplicate nested copy
+- [x] `npm run build:client` succeeds from the repo root
+- [x] `npm run dev:client` still proxies `/api` to `localhost:3000`
+- [x] `cd client && npm run test:e2e` passes with no CSP console errors
+- [x] Only `client/package.json` and `client/package-lock.json` change for the
       package itself
 
 - **Effort**: Small | **Risk**: Low (build tooling; verified by build + E2E + dev proxy check)
+
+## Resolution - 2026-11-29
+
+- `vite` 8.3.8 -> **8.4.0**, one deduped copy; lint, 203 client unit tests, `npm run build:client` and all 79 E2E tests pass; `npm audit` in `client/` reports 0 vulnerabilities.
+- The dev server proxied `/api/me` to `:3000` and returned 200.
+- The lockfile also moves Vite's own transitive dependencies (rolldown).

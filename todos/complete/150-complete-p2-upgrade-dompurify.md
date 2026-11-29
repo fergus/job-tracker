@@ -78,12 +78,23 @@ fenced code block, a nested list, and an inline `<script>`/`onerror` attempt
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls dompurify` resolves to 3.5.0
-- [ ] `npm run build:client` succeeds from the repo root
-- [ ] `cd client && npm run test:e2e` passes
-- [ ] All four `v-html` surfaces render markdown correctly, and an injected
+- [x] `cd client && npm ls dompurify` resolves to 3.5.0
+- [x] `npm run build:client` succeeds from the repo root
+- [x] `cd client && npm run test:e2e` passes
+- [x] All four `v-html` surfaces render markdown correctly, and an injected
       `<script>` / `onerror=` payload is stripped
-- [ ] Only `client/package.json` and `client/package-lock.json` change for the
+- [x] Only `client/package.json` and `client/package-lock.json` change for the
       package itself
 
 - **Effort**: Small | **Risk**: Low–Medium (behaviour changes in a sanitizer; the sanitizer is on every rendered note, so verify the surfaces rather than trusting the build alone)
+
+## Resolution - 2026-11-29
+
+- `dompurify` 3.4.18 -> **3.5.0**; lint, 203 client unit tests, `npm run build:client` and all 79 E2E tests pass; `npm audit` in `client/` reports 0 vulnerabilities.
+- Added `client/e2e/markdown-sanitize.spec.js`, covering all four `v-html`
+  surfaces. It passed on 3.4.18 before the bump, and failed with the
+  `DOMPurify.sanitize` call removed. The generate endpoint is stubbed.
+- A unit test was not used: DOMPurify needs a DOM, which `node --test` lacks.
+- The spec allows one console error: Chromium reports `script-src-attr` while
+  DOMPurify parses a hostile payload into its inert document. A bare
+  `DOMParser` call logs the same message and runs nothing.
