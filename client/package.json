@@ -31,7 +31,7 @@
         "globals": "^17.13.0",
         "sharp": "^0.35.5",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.3.8",
+        "vite": "^8.4.0",
         "vue-eslint-parser": "^10.4.2"
     }
 }
