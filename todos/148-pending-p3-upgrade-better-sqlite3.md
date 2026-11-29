@@ -50,11 +50,19 @@ nothing in `server/db.js` relies on behaviour that moved:
 
 ## Acceptance Criteria
 
-- [ ] `cd server && npm ls better-sqlite3` resolves to 13.2.0
-- [ ] `npm rebuild better-sqlite3` succeeds on the dev Node version
-- [ ] `cd server && npm test` passes (558 tests)
-- [ ] `npm run build:client` succeeds from the repo root
+- [x] `cd server && npm ls better-sqlite3` resolves to 13.2.0
+- [x] `npm rebuild better-sqlite3` succeeds on the dev Node version
+- [x] `cd server && npm test` passes (558 tests)
+- [x] `npm run build:client` succeeds from the repo root
 - [ ] Docker image builds on `node:26-alpine` and the container reports healthy
       after deploy
 
 - **Effort**: Small | **Risk**: Medium (native module + SQLite version move)
+
+## Progress - 2026-11-29
+
+- `better-sqlite3` -> **13.2.0** (SQLite 3.54.1). Rebuild, 607 server tests and
+  the client build pass.
+- The image builds on `node:26-alpine`. A local container started, created a
+  record and listed it back, against a fresh database.
+- **Remaining:** the container reporting healthy after the production deploy.

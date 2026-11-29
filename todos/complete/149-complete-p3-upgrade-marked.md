@@ -44,11 +44,19 @@ grep for `v-html` in `client/src/components/`.
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls marked` resolves to 18.3.0
-- [ ] `npm run build:client` succeeds from the repo root
-- [ ] `cd client && npm run test:e2e` passes
-- [ ] The three markdown surfaces render as before (tables, code fences, lists
+- [x] `cd client && npm ls marked` resolves to 18.3.0
+- [x] `npm run build:client` succeeds from the repo root
+- [x] `cd client && npm run test:e2e` passes
+- [x] The three markdown surfaces render as before (tables, code fences, lists
       intact, no raw HTML leaking through)
-- [ ] Every marked → `v-html` path still passes through DOMPurify
+- [x] Every marked → `v-html` path still passes through DOMPurify
 
 - **Effort**: Small | **Risk**: Low (minor, sanitizer stays in the path)
+
+## Resolution - 2026-11-29
+
+- `marked` 18.1.3 -> **18.3.0**; lint, 203 client unit tests, `npm run build:client` and all 79 E2E tests pass; `npm audit` in `client/` reports 0 vulnerabilities.
+- Tables, code fences and nested lists on every surface are checked by
+  `client/e2e/markdown-sanitize.spec.js`. This is a structural check; there
+  was no visual before/after comparison.
+- All four `v-html` uses go through `renderMarkdown()`, which sanitises.

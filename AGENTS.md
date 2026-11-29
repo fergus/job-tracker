@@ -21,7 +21,7 @@ The project ships as a single Docker image. In production it runs behind `oauth2
 | Database | SQLite (WAL mode enabled) |
 | Auth | OAuth2-proxy (browser) + Bearer API keys (programmatic) |
 | MCP | `@modelcontextprotocol/server` and `@modelcontextprotocol/node` (SDK v2) on port 3001; tests use `@modelcontextprotocol/client` |
-| Build | Docker multi-stage build (node:24-alpine) |
+| Build | Docker multi-stage build (node:26-alpine) |
 | CI/CD | GitHub Actions — test, then build/push to GHCR on version tags |
 
 There is **no TypeScript**. Server code uses CommonJS; client code uses ES modules (`"type": "module"`).
