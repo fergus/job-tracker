@@ -2,7 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-10-31
-- **Updated:** 2026-11-28 (latest now 10.16.0; minimatch advisory closed)
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (npm, server + client dev tooling)
 
 ## Problem

@@ -2,6 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-11-28
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (npm, client build tooling)
 - **Bump type:** minor (8.3 → 8.4)
 

@@ -2,7 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-11-06
-- **Updated:** 2026-11-20 (latest now 1.65.1)
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (npm, client dev tooling)
 
 ## Problem

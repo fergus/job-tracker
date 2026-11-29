@@ -2,7 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-11-13
-- **Updated:** 2026-11-20 (latest now 13.2.0)
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (npm, server, native module)
 
 ## Problem

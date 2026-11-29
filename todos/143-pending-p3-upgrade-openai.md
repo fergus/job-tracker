@@ -2,7 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-11-06
-- **Updated:** 2026-11-28 (latest now 7.65.0)
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (npm, server + client)
 
 ## Problem

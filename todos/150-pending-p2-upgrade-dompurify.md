@@ -2,6 +2,7 @@
 
 - **Priority:** p2
 - **Created:** 2026-11-28
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Security (npm, client)
 - **Bump type:** minor (3.4 → 3.5)
 

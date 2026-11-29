@@ -2,6 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-11-06
+- **Updated:** 2026-11-29 (still current; unattended run did not apply)
 - **Category:** Maintenance (Docker image, auth)
 
 ## Problem
