@@ -1,8 +1,8 @@
-# Upgrade `@playwright/test` 1.64.1 → 1.65.1 (client, dev)
+# Upgrade `@playwright/test` 1.64.1 → 1.65.x (client, dev) — COMPLETE
 
 - **Priority:** p3
 - **Created:** 2026-11-06
-- **Updated:** 2026-11-20 (latest now 1.65.1)
+- **Updated:** 2026-12-04 — reached **1.65.2** via the weekly dependency job (patch bump within the 1.65 line) and shipped in **v0.29.2**; CI test job passed on the tag run.
 - **Category:** Maintenance (npm, client dev tooling)
 
 ## Problem
