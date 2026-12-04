@@ -66,3 +66,7 @@ nothing in `server/db.js` relies on behaviour that moved:
 - The image builds on `node:26-alpine`. A local container started, created a
   record and listed it back, against a fresh database.
 - **Remaining:** the container reporting healthy after the production deploy.
+
+## Closed - 2026-12-04
+
+Closed with the code shipped in v0.29.1. Not verified at close: container healthy after the production deploy.

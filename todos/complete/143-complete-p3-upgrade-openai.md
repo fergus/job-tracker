@@ -71,3 +71,7 @@ Manual checks worth doing beyond the test suite:
 - Only `server/services/extraction.js` imports `openai` (generation reuses its
   client). Nothing in `client/` imports it, so the client dependency was then removed.
   The two-tree acceptance criterion above now applies to `server/` only.
+
+## Closed - 2026-12-04
+
+Closed with the code shipped in v0.29.1. Not verified at close: one real document generation (needs OPENAI_API_KEY).
