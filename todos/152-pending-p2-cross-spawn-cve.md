@@ -13,6 +13,7 @@ It is one package reached by two paths, not two findings:
 |----------|----------|-------|-------|
 | GHSA-ghv9-86vm-4v8m | critical | Command injection on Windows when spawning batch files | `>=7.0.0 <7.1.0` |
 | GHSA-m6qr-m48x-3xhh | high | Argument injection on Windows via backslashes before a double quote | `>=7.0.4 <7.1.0` |
+| GHSA-w3gc-668g-rf8f | high | Command injection on Windows when the command is not a plain program name or path | reported through 7.1.0 (new 2026-12-06) |
 
 Dependency paths (all dev):
 
@@ -23,7 +24,7 @@ Dependency paths (all dev):
 ## Current
 
 - `cross-spawn`: **7.0.6** (transitive, lockfile-pinned)
-- Fixed in: **7.1.0**
+- Fixed in: **7.1.0** for the first two; the third advisory (added 2026-12-06) still matches 7.1.0, so target **7.1.2** (latest 7.x, published 2026-11-29)
 - `npm audit` also reports `fixAvailable: true`
 
 ## Why this was not auto-applied
@@ -48,7 +49,7 @@ cd server && npm audit fix
 cd ../client && npm audit fix
 ```
 
-`npm audit fix` (no `--force`) should lift `cross-spawn` to 7.1.0 inside
+`npm audit fix` (no `--force`) should lift `cross-spawn` to 7.1.2 inside
 ESLint's existing `^7.x` range. If it does not, take the fix through the parent
 packages instead (`eslint`, `@modelcontextprotocol/client`) — do not pin
 `cross-spawn` as a new direct dependency.
@@ -70,9 +71,11 @@ cd .. && npm run build:client
 
 - [ ] `cd server && npm audit` → 0 vulnerabilities
 - [ ] `cd client && npm audit` → 0 vulnerabilities
-- [ ] `server/package-lock.json` and `client/package-lock.json` resolve `cross-spawn` to `7.1.0`
+- [ ] `server/package-lock.json` and `client/package-lock.json` resolve `cross-spawn` to `7.1.2` or later
 - [ ] `cd server && npm test` passes (607 tests at time of writing)
 - [ ] `cd client && npm run lint` passes and `npm run build:client` succeeds
 - [ ] CI test job (which runs `npm audit --omit=dev --audit-level=moderate`) passes on the release
 
 - **Effort**: Small | **Risk**: Low (dev-only dependencies; gated by existing tests and lint)
+
+- **Updated 2026-12-06:** third advisory found; 7.1.0 is no longer a sufficient target. Open 2 days. `npm audit --omit=dev` stays clean (dev-only), so the CI gate does not trip.
