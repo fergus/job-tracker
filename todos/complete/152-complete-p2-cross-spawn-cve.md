@@ -69,13 +69,17 @@ cd .. && npm run build:client
 
 ## Acceptance Criteria
 
-- [ ] `cd server && npm audit` → 0 vulnerabilities
-- [ ] `cd client && npm audit` → 0 vulnerabilities
-- [ ] `server/package-lock.json` and `client/package-lock.json` resolve `cross-spawn` to `7.1.2` or later
-- [ ] `cd server && npm test` passes (607 tests at time of writing)
-- [ ] `cd client && npm run lint` passes and `npm run build:client` succeeds
+- [x] `cd server && npm audit` → 0 vulnerabilities
+- [x] `cd client && npm audit` → 0 vulnerabilities
+- [x] `server/package-lock.json` and `client/package-lock.json` resolve `cross-spawn` to `7.1.2` or later
+- [x] `cd server && npm test` passes (607 tests at time of writing)
+- [x] `cd client && npm run lint` passes and `npm run build:client` succeeds
 - [ ] CI test job (which runs `npm audit --omit=dev --audit-level=moderate`) passes on the release
 
 - **Effort**: Small | **Risk**: Low (dev-only dependencies; gated by existing tests and lint)
 
 - **Updated 2026-12-06:** third advisory found; 7.1.0 is no longer a sufficient target. Open 2 days. `npm audit --omit=dev` stays clean (dev-only), so the CI gate does not trip.
+
+## Closed - 2026-12-07
+
+`npm audit fix` in server/ and client/ lifted `cross-spawn` to 7.1.2 and, as a side effect, `minimatch` 11.0.9 to 11.0.11. Both audits report 0 vulnerabilities; 607 server tests, client lint and the client build pass. Not verified: the CI audit gate on a release tag.
