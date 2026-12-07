@@ -23,6 +23,8 @@ The search field in the header finds people and roles from any screen. Type part
 - Use the arrow keys and **Enter** to pick a result, and **Escape** to clear and close.
 - Search does not cover notes, job descriptions or LinkedIn connections yet.
 
+**Record IDs.** A role's panel and a person's drawer show the record's ID, for example `#42`, under the title. Click it to select it, then copy it. It is the same `id` the API and the MCP tools use, so you can paste it to point an agent at one record.
+
 ## Today and follow-ups
 
 The app opens on **Today**, a single list of what you owe this week. **Pipeline** (the board and Timeline) and **People** are one click away in the header.
