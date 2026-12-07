@@ -48,6 +48,21 @@ const EDITABLE_FIELDS = [
     "next_action",
 ];
 
+// toCalendarDate only checks the shape, so 2026-02-30 passes it. Round-trip
+// through Date.UTC to reject dates that do not exist. Applications do the same
+// in normaliseFollowUpDate; the shared helper is left alone on purpose.
+function toRealCalendarDate(value) {
+    const date = toCalendarDate(value);
+    if (!date) return null;
+    const [y, m, d] = date.split("-").map(Number);
+    const check = new Date(Date.UTC(y, m - 1, d));
+    return check.getUTCFullYear() === y &&
+        check.getUTCMonth() === m - 1 &&
+        check.getUTCDate() === d
+        ? date
+        : null;
+}
+
 // Day granularity, matching every other date in the schema.
 const DATE_FIELDS = ["last_contacted_at", "next_action_at"];
 
@@ -55,7 +70,7 @@ function validateDateFields(data) {
     for (const field of DATE_FIELDS) {
         const value = data[field];
         if (value === undefined || value === null || value === "") continue;
-        if (!toCalendarDate(value)) {
+        if (!toRealCalendarDate(value)) {
             return `${field} must be a calendar date (YYYY-MM-DD)`;
         }
     }
@@ -191,7 +206,7 @@ function listContacts(
     }
 
     if (next_action_before !== undefined && next_action_before !== null && next_action_before !== "") {
-        const bound = toCalendarDate(next_action_before);
+        const bound = toRealCalendarDate(next_action_before);
         if (!bound) {
             throw new ServiceError(
                 400,
@@ -542,7 +557,7 @@ function addContactNote(
 
     let when = todayInInstanceZone();
     if (occurred_at !== undefined && occurred_at !== null && occurred_at !== "") {
-        const parsed = toCalendarDate(occurred_at);
+        const parsed = toRealCalendarDate(occurred_at);
         if (!parsed) {
             throw new ServiceError(
                 400,
@@ -561,7 +576,7 @@ function addContactNote(
     if (next_action_at !== undefined) {
         let nextAt = null;
         if (next_action_at !== null && next_action_at !== "") {
-            nextAt = toCalendarDate(next_action_at);
+            nextAt = toRealCalendarDate(next_action_at);
             if (!nextAt) {
                 throw new ServiceError(
                     400,
@@ -654,7 +669,7 @@ function updateContactNote(userEmail, contactId, noteId, { content, occurred_at 
 
     let when = null;
     if (occurred_at !== undefined && occurred_at !== null && occurred_at !== "") {
-        when = toCalendarDate(occurred_at);
+        when = toRealCalendarDate(occurred_at);
         if (!when) {
             throw new ServiceError(
                 400,
