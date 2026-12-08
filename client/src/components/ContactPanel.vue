@@ -38,6 +38,7 @@
               {{ contact?.name || 'Contact' }}
             </h2>
             <p v-if="contactSubtitle" class="text-xs text-ink-3 truncate">{{ contactSubtitle }}</p>
+            <p v-if="contact?.id" class="text-xs text-ink-3 font-mono select-all" title="Contact ID">#{{ contact.id }}</p>
           </div>
           <button
             @click="requestClose"

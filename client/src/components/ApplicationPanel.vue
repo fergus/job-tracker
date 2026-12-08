@@ -46,6 +46,7 @@
               aria-label="Role title"
               class="w-full text-sm text-ink-2 bg-transparent border-b border-transparent focus:border-accent focus:outline-none py-0.5 mt-0.5 transition-colors"
             />
+            <p v-if="panelApp?.id" class="text-xs text-ink-3 font-mono select-all mt-0.5" title="Application ID">#{{ panelApp.id }}</p>
           </div>
           <button
             @click="close"
