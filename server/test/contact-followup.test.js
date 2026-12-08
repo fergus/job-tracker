@@ -460,3 +460,96 @@ describe("how long since I spoke to them", () => {
         );
     });
 });
+
+describe("impossible calendar dates are refused", () => {
+    // Shape-valid but not real dates. V8 rolls 2026-02-30 over to 2 March and
+    // gives NaN for month 13, so an accepted one corrupts follow_up_days.
+    const IMPOSSIBLE = ["2026-13-40", "2026-02-30", "2026-04-31", "2027-02-29"];
+
+    for (const bad of IMPOSSIBLE) {
+        for (const field of ["next_action_at", "last_contacted_at"]) {
+            test(`creating a contact with ${field} ${bad} is a 400`, async () => {
+                const res = await as(req.post("/api/contacts")).send({
+                    name: `Bad create ${field} ${bad}`,
+                    [field]: bad,
+                });
+                assert.equal(res.status, 400, JSON.stringify(res.body));
+                assert.equal(
+                    res.body.error,
+                    `${field} must be a calendar date (YYYY-MM-DD)`,
+                );
+            });
+
+            test(`updating ${field} to ${bad} is a 400 and writes nothing`, async () => {
+                const c = await mkContact({
+                    name: `Bad update ${field} ${bad}`,
+                    [field]: "2026-08-20",
+                });
+                const res = await as(req.put(`/api/contacts/${c.id}`)).send({
+                    [field]: bad,
+                    role: "Should not land",
+                });
+                assert.equal(res.status, 400, JSON.stringify(res.body));
+
+                const after = await as(req.get(`/api/contacts/${c.id}`));
+                assert.equal(after.body[field], "2026-08-20");
+                assert.notEqual(after.body.role, "Should not land");
+            });
+        }
+
+        test(`logging a note with occurred_at ${bad} is a 400`, async () => {
+            const c = await mkContact({ name: `Bad note ${bad}` });
+            const res = await as(req.post(`/api/contacts/${c.id}/notes`)).send({
+                content: "Spoke briefly",
+                occurred_at: bad,
+            });
+            assert.equal(res.status, 400, JSON.stringify(res.body));
+            const after = await as(req.get(`/api/contacts/${c.id}`));
+            assert.equal(after.body.interactions.length, 0);
+            assert.equal(after.body.last_contacted_at, null);
+        });
+
+        test(`logging a note with next_action_at ${bad} is a 400`, async () => {
+            const c = await mkContact({ name: `Bad note next ${bad}` });
+            const res = await as(req.post(`/api/contacts/${c.id}/notes`)).send({
+                content: "Spoke briefly",
+                next_action_at: bad,
+            });
+            assert.equal(res.status, 400, JSON.stringify(res.body));
+            const after = await as(req.get(`/api/contacts/${c.id}`));
+            assert.equal(after.body.interactions.length, 0);
+            assert.equal(after.body.next_action_at, null);
+        });
+
+        test(`editing a note to occurred_at ${bad} is a 400`, async () => {
+            const c = await mkContact({ name: `Bad note edit ${bad}` });
+            const made = await as(req.post(`/api/contacts/${c.id}/notes`)).send({
+                content: "Spoke briefly",
+                occurred_at: "2026-08-01",
+            });
+            assert.equal(made.status, 201, JSON.stringify(made.body));
+            const note = made.body.interactions[0];
+            const res = await as(
+                req.put(`/api/contacts/${c.id}/notes/${note.id}`),
+            ).send({ occurred_at: bad });
+            assert.equal(res.status, 400, JSON.stringify(res.body));
+            const after = await as(req.get(`/api/contacts/${c.id}`));
+            assert.equal(after.body.interactions[0].occurred_at, "2026-08-01");
+        });
+
+        test(`filtering by next_action_before ${bad} is a 400`, async () => {
+            const res = await as(
+                req.get(`/api/contacts?next_action_before=${bad}`),
+            );
+            assert.equal(res.status, 400, JSON.stringify(res.body));
+        });
+    }
+
+    test("a real leap day is still accepted", async () => {
+        const c = await mkContact({
+            name: "Leap day",
+            next_action_at: "2028-02-29",
+        });
+        assert.equal(c.next_action_at, "2028-02-29");
+    });
+});
