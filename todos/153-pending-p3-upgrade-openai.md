@@ -1,7 +1,7 @@
-# Upgrade `openai` 7.65.0 → 7.71.0 (server, runtime)
+# Upgrade `openai` 7.65.0 → 7.73.0 (server, runtime)
 
 - **Priority:** p3
-- **Created:** 2026-12-04
+- **Created:** 2026-12-04 (versions refreshed 2026-12-12)
 - **Category:** Maintenance (npm, server runtime)
 
 ## Problem
@@ -17,17 +17,17 @@ rather than unfinished work.
 ## Current
 
 - `openai`: **7.65.0** (declared in `server/package.json` dependencies)
-- Latest: **7.71.0** (six minor steps)
+- Latest: **7.73.0** (eight minor steps)
 
 ## Proposed Solution
 
 ```bash
-cd server && npm install openai@7.71.0
+cd server && npm install openai@7.73.0
 npm test
 cd .. && npm run build:client   # sanity: server changes must not disturb the SPA build
 ```
 
-Read the release notes for 7.66–7.71 and check specifically for:
+Read the release notes for 7.66–7.73 and check specifically for:
 
 - changes to `chat.completions` / `responses` parameter or return shapes, since
   `server/services/documents.js` builds prompts against them
@@ -40,7 +40,7 @@ still holds.
 
 ## Acceptance Criteria
 
-- [ ] `cd server && npm ls openai` resolves to 7.71.0
+- [ ] `cd server && npm ls openai` resolves to 7.73.0
 - [ ] `cd server && npm test` passes
 - [ ] `generate_document` produces a document against a live record (not a mock)
 - [ ] `extract_job_description` still returns structured data for a real posting

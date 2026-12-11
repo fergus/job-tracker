@@ -1,7 +1,7 @@
-# Upgrade client runtime minors — `axios` 1.21.1 → 1.22.0, `marked` 18.3.0 → 18.4.0
+# Upgrade client runtime minors — `axios` 1.21.1 → 1.22.0, `marked` 18.3.0 → 18.4.1
 
 - **Priority:** p3
-- **Created:** 2026-12-04
+- **Created:** 2026-12-04 (versions refreshed 2026-12-12)
 - **Category:** Maintenance (npm, client runtime)
 
 ## Problem
@@ -19,12 +19,12 @@ Both ship inside the SPA bundle, so neither is auto-applied.
 | Package | Current | Latest |
 |---------|---------|--------|
 | `axios` | 1.21.1 | **1.22.0** |
-| `marked` | 18.3.0 | **18.4.0** |
+| `marked` | 18.3.0 | **18.4.1** |
 
 ## Proposed Solution
 
 ```bash
-cd client && npm install axios@1.22.0 marked@18.4.0
+cd client && npm install axios@1.22.0 marked@18.4.1
 cd .. && npm run build:client
 cd client && npm run lint && npm run test:e2e
 ```
@@ -43,7 +43,7 @@ Read both changelogs first. Points to check by hand after the bump:
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls axios marked` resolves to 1.22.0 / 18.4.0
+- [ ] `cd client && npm ls axios marked` resolves to 1.22.0 / 18.4.1
 - [ ] `npm run build:client` succeeds from the project root
 - [ ] `cd client && npm run lint` and `npm run test:e2e` pass (79 tests at time of writing)
 - [ ] API error toasts still show the server's message on a 400

@@ -58,3 +58,10 @@ ssh docker 'cd job-tracker && docker compose ps'
 - [ ] A `scope = 'contacts'` API key still reads the address book on an iPhone
 
 - **Effort**: Small | **Risk**: Low–Medium (auth front end; failure mode is total login loss, verified by a real login before closing)
+
+## Resolution - 2026-12-12
+
+- `docker-compose.yml` pins `quay.io/oauth2-proxy/oauth2-proxy:v7.15.6`.
+- `docker compose -f docker-compose.yml -f docker-compose.prod.yml ps` on
+  docker.intervl.com shows `job-tracker-oauth2` running that tag, `Up 2 days`.
+- Upstream latest re-checked this week: `v7.15.6` — no further bump available.

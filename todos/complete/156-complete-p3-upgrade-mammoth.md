@@ -29,3 +29,14 @@ Read the release notes first. Re-extract a sample `.docx` attachment and compare
 - [ ] A real `.docx` attachment extracts as before
 
 - **Effort**: Small | **Risk**: Low
+
+## Resolution - 2026-12-12
+
+- `mammoth` 1.13.0 -> **1.13.1** applied by the weekly dependency job as a
+  patch-level bump (same `major.minor`). It was previously held back; the
+  patch-line change is low risk and `npm audit` is clean.
+- `npm test` in `server/`: **640 tests pass**, including
+  `POST /api/applications/:id/attachments extracts text from docx files`, which
+  runs `mammoth.extractRawText` against the real `server/test/fixtures/minimal.docx`
+  fixture — so extraction is exercised, not mocked.
+- Shipped in the v0.29.4 dependency release.
