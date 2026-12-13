@@ -2,6 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-12-04 (versions refreshed 2026-12-12)
+- **Last checked:** 2026-12-13 (unchanged)
 - **Category:** Maintenance (npm, client runtime)
 
 ## Problem

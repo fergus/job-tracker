@@ -2,6 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-12-04 (extended 2026-12-12 with `eslint` and `@playwright/test`)
+- **Last checked:** 2026-12-13 (unchanged)
 - **Category:** Maintenance (npm, dev tooling)
 
 ## Problem

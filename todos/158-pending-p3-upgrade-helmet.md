@@ -2,6 +2,7 @@
 
 - **Priority:** p3
 - **Created:** 2026-12-12
+- **Last checked:** 2026-12-13 (unchanged)
 - **Category:** Maintenance (npm, server runtime — security headers)
 - **Bump type:** major (8 → 9)
 
