@@ -1,8 +1,7 @@
 # Upgrade dev-tooling minors — eslint, playwright and the client/server lint stack
 
 - **Priority:** p3
-- **Created:** 2026-12-04 (extended 2026-12-12 with `eslint` and `@playwright/test`)
-- **Last checked:** 2026-12-13 (unchanged)
+- **Created:** 2026-12-04 (extended 2026-12-12 with `eslint` and `@playwright/test`; versions refreshed 2026-12-17 with `vite`)
 - **Category:** Maintenance (npm, dev tooling)
 
 ## Problem
@@ -21,6 +20,7 @@ client build). `@playwright/test` moved to 1.66.0 only in this week's check, and
 |---------|---------|--------|
 | `@vitejs/plugin-vue` | 6.0.11 | **6.1.1** |
 | `@playwright/test` | 1.65.2 | **1.66.0** |
+| `vite` | 8.4.2 | **8.4.4** |
 | `eslint` | 10.16.0 | **10.17.0** |
 | `eslint-plugin-vue` | 10.12.1 | **10.13.0** |
 | `vue-eslint-parser` | 10.4.2 | **10.5.1** |
@@ -41,7 +41,7 @@ latest".
 ## Proposed Solution
 
 ```bash
-cd client && npm install -D @vitejs/plugin-vue@6.1.1 @playwright/test@1.66.0 eslint@10.17.0 eslint-plugin-vue@10.13.0 vue-eslint-parser@10.5.1 globals@17.15.0
+cd client && npm install -D @vitejs/plugin-vue@6.1.1 @playwright/test@1.66.0 vite@8.4.4 eslint@10.17.0 eslint-plugin-vue@10.13.0 vue-eslint-parser@10.5.1 globals@17.15.0
 cd ../server && npm install -D eslint@10.17.0 globals@17.15.0
 cd .. && npm run build:client
 cd client && npm run lint
@@ -61,7 +61,7 @@ narrow disable if it is noise.
 
 ## Acceptance Criteria
 
-- [ ] `cd client && npm ls @vitejs/plugin-vue @playwright/test eslint eslint-plugin-vue vue-eslint-parser globals` shows the new versions
+- [ ] `cd client && npm ls @vitejs/plugin-vue @playwright/test vite eslint eslint-plugin-vue vue-eslint-parser globals` shows the new versions
 - [ ] `cd server && npm ls eslint globals` shows 10.17.0 / 17.15.0
 - [ ] `npm run build:client` succeeds from the project root
 - [ ] `cd client && npm run lint` passes
