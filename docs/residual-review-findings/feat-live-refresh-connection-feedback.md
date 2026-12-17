@@ -21,7 +21,7 @@ same-family roster missed a defect a different family caught on first read.
 
 ## Unresolved findings
 
-### P1 — Reconnect refetch storms the shared API rate limit
+### P1 — Reconnect refetch storms the shared API rate limit (resolved)
 
 - **File:** `client/src/composables/useLiveUpdates.js:100`
 - **Reviewer:** adversarial (confidence 75, advisory/human)
@@ -33,6 +33,10 @@ same-family roster missed a defect a different family caught on first read.
   load-bearing rather than incidental.
 - **Suggested:** debounce or back off reconnect refetches, and give the stream endpoint a
   separate connection-oriented budget rather than the shared per-request one.
+- **Resolved (branch `fix/reconnect-refetch-storm`):** both suggestions taken. `/api/events`
+  is skipped by the `/api` limiter and has its own `RATE_LIMIT_EVENTS` budget of stream opens,
+  and `useLiveUpdates` spaces reconnect refetches `RECONNECT_REFETCH_MIN_MS` (15s) apart,
+  collapsing the opens in between into one trailing refetch.
 
 ### P2 — A hung refetch permanently disables missed-change recovery
 

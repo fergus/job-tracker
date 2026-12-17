@@ -14,6 +14,16 @@ import {
 /** The display refresh cadence (KTD3): one interval, whole minutes only. */
 const REFRESH_INTERVAL_MS = 60000;
 
+/**
+ * The least spacing between two reconnect refetches. A flapping stream can
+ * reopen every few seconds (browser auto-retry, the silence-forced reopen and
+ * the retry control all produce opens), and each refetch is a full list load
+ * against the shared /api budget. Opens inside the window collapse into one
+ * trailing refetch at its end, so a change missed during the flap is still
+ * recovered.
+ */
+export const RECONNECT_REFETCH_MIN_MS = 15000;
+
 /** EventSource.CLOSED -- the browser has given up reconnecting. */
 const READY_STATE_CLOSED = 2;
 
@@ -41,10 +51,13 @@ function parse(event) {
  *   onReconnect()      - the stream reopened after a drop; the caller is
  *                        expected to refetch the full list (R9). Never fires
  *                        for the very first open, since the caller already
- *                        loads on mount.
+ *                        loads on mount. Throttled: at most one call per
+ *                        RECONNECT_REFETCH_MIN_MS, the rest collapsing into
+ *                        one trailing call.
  *   now()              - clock seam, defaults to Date.now
  *   eventSourceFactory(url) - stream seam, defaults to `new EventSource(url)`
  *   setIntervalFn / clearIntervalFn - timer seams, default to the globals
+ *   setTimeoutFn / clearTimeoutFn   - likewise, for the trailing refetch
  *
  * Returns reactive `tier`, `display` and `absolute` refs plus `reconnect()`
  * and `stop()`. Teardown is automatic inside a component; call `stop()`
@@ -59,6 +72,8 @@ export function useLiveUpdates(options = {}) {
         eventSourceFactory = (url) => new EventSource(url),
         setIntervalFn = setInterval,
         clearIntervalFn = clearInterval,
+        setTimeoutFn = setTimeout,
+        clearTimeoutFn = clearTimeout,
     } = options;
 
     const tier = ref(TIER_PENDING);
@@ -70,6 +85,8 @@ export function useLiveUpdates(options = {}) {
     let timer = null;
     let everOpened = false;
     let reopenPending = false;
+    let lastRefetchAt = null;
+    let trailingRefetch = null;
 
     // Recompute the displayed values, assigning only when the quantised
     // result actually changed (KTD3) so the UI does not churn every minute.
@@ -79,6 +96,27 @@ export function useLiveUpdates(options = {}) {
         if (result.display !== display.value) display.value = result.display;
         if (result.absolute !== absolute.value) absolute.value = result.absolute;
         return result;
+    }
+
+    function runReconnectRefetch() {
+        lastRefetchAt = now();
+        onReconnect();
+    }
+
+    // Leading edge fires at once; opens inside the window schedule a single
+    // trailing refetch rather than one each.
+    function requestReconnectRefetch() {
+        if (trailingRefetch !== null) return;
+        const elapsed =
+            lastRefetchAt === null ? Infinity : now() - lastRefetchAt;
+        if (elapsed >= RECONNECT_REFETCH_MIN_MS) {
+            runReconnectRefetch();
+            return;
+        }
+        trailingRefetch = setTimeoutFn(() => {
+            trailingRefetch = null;
+            runReconnectRefetch();
+        }, RECONNECT_REFETCH_MIN_MS - elapsed);
     }
 
     function closeStream() {
@@ -101,7 +139,7 @@ export function useLiveUpdates(options = {}) {
             // The first open confirms the connection; the caller already
             // loaded on mount, so only later opens are reconnections (R9).
             if (everOpened) {
-                onReconnect();
+                requestReconnectRefetch();
             } else {
                 everOpened = true;
             }
@@ -178,6 +216,10 @@ export function useLiveUpdates(options = {}) {
         if (timer !== null) {
             clearIntervalFn(timer);
             timer = null;
+        }
+        if (trailingRefetch !== null) {
+            clearTimeoutFn(trailingRefetch);
+            trailingRefetch = null;
         }
         closeStream();
     }

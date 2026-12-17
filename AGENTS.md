@@ -216,7 +216,7 @@ A person gets a card when their email or phone is non-empty (`listPhoneContacts`
 ### Security Practices
 
 - `helmet` with a strict CSP (no external scripts; fonts from Google).
-- Rate limiting on `/api` (default 100 req/min) and upload endpoints (default 20 req/min).
+- Rate limiting on `/api` (default 100 req/min) and upload endpoints (default 20 req/min). The `/api/events` stream is exempt from the `/api` budget and has its own, counted in connection opens (`RATE_LIMIT_EVENTS`, default 60/min); the client also spaces reconnect refetches at least 15s apart (`RECONNECT_REFETCH_MIN_MS`), so a flapping stream cannot use up the board's budget.
 - `trust proxy` enabled for Express behind a reverse proxy.
 - File uploads are restricted to `.pdf`, `.doc`, `.docx`, `.md`, `.txt`, max 10 MB.
 - `safePath()` prevents directory traversal for uploaded files.

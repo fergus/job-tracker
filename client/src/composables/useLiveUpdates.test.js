@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert";
-import { useLiveUpdates } from "./useLiveUpdates.js";
+import {
+    useLiveUpdates,
+    RECONNECT_REFETCH_MIN_MS,
+} from "./useLiveUpdates.js";
 import {
     TIER_LIVE,
     TIER_DEGRADED,
@@ -55,6 +58,8 @@ function harness(options = {}) {
     const intervals = [];
     let nextIntervalId = 1;
     const cleared = [];
+    const timeouts = new Map();
+    let nextTimeoutId = 1;
 
     const live = useLiveUpdates({
         eventSourceFactory: (url) => {
@@ -69,6 +74,12 @@ function harness(options = {}) {
             return id;
         },
         clearIntervalFn: (id) => cleared.push(id),
+        setTimeoutFn: (fn, ms) => {
+            const id = nextTimeoutId++;
+            timeouts.set(id, { fn, at: clock.now + ms });
+            return id;
+        },
+        clearTimeoutFn: (id) => timeouts.delete(id),
         ...options,
     });
 
@@ -78,8 +89,15 @@ function harness(options = {}) {
         clock,
         intervals,
         cleared,
+        timeouts,
+        // Moves the clock and fires any timeout that falls due.
         advance(ms) {
             clock.now += ms;
+            for (const [id, entry] of [...timeouts]) {
+                if (entry.at > clock.now) continue;
+                timeouts.delete(id);
+                entry.fn();
+            }
         },
         tick() {
             for (const entry of intervals) entry.fn();
@@ -263,4 +281,59 @@ test("a non-permanent failure does not enter the terminal tier", () => {
 
     assert.notStrictEqual(h.live.tier.value, TIER_TERMINAL);
     h.live.stop();
+});
+
+// Drops and reopens the latest stream: one reconnection.
+function flap(h, ms = 1000) {
+    h.latest().fail();
+    h.advance(ms);
+    h.latest().open();
+}
+
+test("reconnects inside the window collapse into one trailing refetch", () => {
+    const refetched = [];
+    const h = harness({ onReconnect: () => refetched.push(true) });
+    h.latest().open();
+
+    flap(h); // leading edge: refetches at once
+    assert.strictEqual(refetched.length, 1);
+
+    flap(h);
+    flap(h);
+    flap(h);
+    assert.strictEqual(refetched.length, 1);
+    assert.strictEqual(h.timeouts.size, 1);
+
+    h.advance(RECONNECT_REFETCH_MIN_MS);
+    assert.strictEqual(refetched.length, 2);
+    assert.strictEqual(h.timeouts.size, 0);
+    h.live.stop();
+});
+
+test("a reconnect after the window has passed refetches at once", () => {
+    const refetched = [];
+    const h = harness({ onReconnect: () => refetched.push(true) });
+    h.latest().open();
+
+    flap(h);
+    flap(h, RECONNECT_REFETCH_MIN_MS);
+
+    assert.strictEqual(refetched.length, 2);
+    assert.strictEqual(h.timeouts.size, 0);
+    h.live.stop();
+});
+
+test("teardown cancels a pending trailing refetch", () => {
+    const refetched = [];
+    const h = harness({ onReconnect: () => refetched.push(true) });
+    h.latest().open();
+    flap(h);
+    flap(h);
+    assert.strictEqual(h.timeouts.size, 1);
+
+    h.live.stop();
+    h.advance(RECONNECT_REFETCH_MIN_MS);
+
+    assert.strictEqual(refetched.length, 1);
+    assert.strictEqual(h.timeouts.size, 0);
 });
