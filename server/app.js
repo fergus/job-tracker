@@ -50,9 +50,22 @@ if (process.env.NODE_ENV !== 'production') {
 
 app.use(express.json({ limit: '100kb' }));
 
+// The live-updates stream is one long-lived connection, not a request, so it
+// has its own budget counted in connection opens. Sharing the per-request
+// budget let a flapping stream's reopens, together with the refetches they
+// trigger, use up the budget the board needs, and a refused stream ends
+// in the reload-only state.
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: parseInt(process.env.RATE_LIMIT_API ?? '100', 10),
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => /^\/events\/?$/.test(req.path),
+});
+
+const eventsLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: parseInt(process.env.RATE_LIMIT_EVENTS ?? '60', 10),
   standardHeaders: true,
   legacyHeaders: false,
 });
@@ -65,6 +78,7 @@ const uploadLimiter = rateLimit({
 });
 
 app.use('/api', apiLimiter);
+app.use('/api/events', eventsLimiter);
 app.use('/api/applications/:id/attachments', uploadLimiter);
 app.use('/api/applications/:id/cv', uploadLimiter);
 app.use('/api/applications/:id/cover-letter', uploadLimiter);

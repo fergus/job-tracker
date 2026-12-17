@@ -86,6 +86,7 @@ Set these in `.env`. `.env.example` lists them all with comments.
 | `COOKIE_SECURE` | `true` | Set `false` only for plain-HTTP local testing |
 | `ADMIN_EMAILS` | none | Comma-separated. Admins can view all users' data read-only |
 | `RATE_LIMIT_API`, `RATE_LIMIT_UPLOADS` | `100`, `20` | Requests per minute per IP |
+| `RATE_LIMIT_EVENTS` | `60` | Live-update stream opens per minute per IP; not counted against `RATE_LIMIT_API` |
 | `INSTANCE_TIMEZONE` | container TZ, then UTC | IANA zone that decides when a follow-up is due |
 
 ### Optional: LLM features
