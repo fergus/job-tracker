@@ -1,8 +1,7 @@
 # Upgrade `helmet` 8.3.1 → 9.0.0 (server, security middleware)
 
 - **Priority:** p3
-- **Created:** 2026-12-12
-- **Last checked:** 2026-12-17 (unchanged)
+- **Created:** 2026-12-12 (versions refreshed 2026-12-17)
 - **Category:** Maintenance (npm, server runtime — security headers)
 - **Bump type:** major (8 → 9)
 

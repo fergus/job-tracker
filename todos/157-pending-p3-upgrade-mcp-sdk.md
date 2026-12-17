@@ -32,7 +32,7 @@ counterpart — the API tests use it to drive the server.
 |---------|---------|--------|
 | `@modelcontextprotocol/server` | 2.4.0 | **2.6.0** |
 | `@modelcontextprotocol/client` | 2.4.0 | **2.6.0** |
-| `@modelcontextprotocol/node` | 2.1.2 | **2.1.3** |
+| `@modelcontextprotocol/node` | 2.1.2 | **2.1.3** (patch) |
 
 `npm audit` in `server/` reports 0 vulnerabilities, so this is a keep-current
 item, not a security fix.
@@ -45,10 +45,10 @@ npm rebuild better-sqlite3
 npm test
 ```
 
-Read the 2.6.0 release notes for the server package first, specifically:
+Read the 2.5.0 and 2.6.0 release notes for the server package first, specifically:
 
 1. **Transport / session semantics** — the app mounts the transport stateless at
-   `/` on the MCP port (`server/index.js`, `server/mcp.js`). If 2.6.0 changes
+   `/` on the MCP port (`server/index.js`, `server/mcp.js`). If 2.5/2.6 changes
    default session handling, an `Mcp-Session-Id` may start being issued and the
    "stateless" statement in `AGENTS.md` becomes wrong.
 2. **Era negotiation** — the 2025-era carve-out for `delete_attachment` is

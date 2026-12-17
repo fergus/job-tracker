@@ -1,7 +1,7 @@
 # Upgrade client runtime minors — `axios` 1.21.1 → 1.22.0, `marked` 18.3.0 → 18.4.2
 
 - **Priority:** p3
-- **Created:** 2026-12-04 (versions refreshed 2026-12-17)
+- **Created:** 2026-12-04 (versions refreshed 2026-12-12; versions refreshed 2026-12-17)
 - **Category:** Maintenance (npm, client runtime)
 
 ## Problem

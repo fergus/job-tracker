@@ -1,7 +1,7 @@
 # Upgrade `openai` 7.65.0 → 7.77.0 (server, runtime)
 
 - **Priority:** p3
-- **Created:** 2026-12-04 (versions refreshed 2026-12-17)
+- **Created:** 2026-12-04 (versions refreshed 2026-12-12; versions refreshed 2026-12-17)
 - **Category:** Maintenance (npm, server runtime)
 
 ## Problem
