@@ -1,9 +1,9 @@
-# Upgrade `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.4.0 → 2.5.0 (server)
+# Upgrade `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.4.0 → 2.6.0 (server)
 
 - **Priority:** p3
-- **Created:** 2026-12-12
+- **Created:** 2026-12-12 (versions refreshed 2026-12-17)
 - **Category:** Maintenance (npm, server runtime — MCP)
-- **Bump type:** minor (2.4 → 2.5)
+- **Bump type:** minor (2.4 → 2.6)
 
 ## Problem
 
@@ -30,8 +30,9 @@ counterpart — the API tests use it to drive the server.
 
 | Package | Current | Latest |
 |---------|---------|--------|
-| `@modelcontextprotocol/server` | 2.4.0 | **2.5.0** |
-| `@modelcontextprotocol/client` | 2.4.0 | **2.5.0** |
+| `@modelcontextprotocol/server` | 2.4.0 | **2.6.0** |
+| `@modelcontextprotocol/client` | 2.4.0 | **2.6.0** |
+| `@modelcontextprotocol/node` | 2.1.2 | **2.1.3** (patch) |
 
 `npm audit` in `server/` reports 0 vulnerabilities, so this is a keep-current
 item, not a security fix.
@@ -39,15 +40,15 @@ item, not a security fix.
 ## Proposed Solution
 
 ```bash
-cd server && npm install @modelcontextprotocol/server@2.5.0 @modelcontextprotocol/client@2.5.0
+cd server && npm install @modelcontextprotocol/server@2.6.0 @modelcontextprotocol/client@2.6.0 @modelcontextprotocol/node@2.1.3
 npm rebuild better-sqlite3
 npm test
 ```
 
-Read the 2.5.0 release notes for the server package first, specifically:
+Read the 2.5.0 and 2.6.0 release notes for the server package first, specifically:
 
 1. **Transport / session semantics** — the app mounts the transport stateless at
-   `/` on the MCP port (`server/index.js`, `server/mcp.js`). If 2.5.0 changes
+   `/` on the MCP port (`server/index.js`, `server/mcp.js`). If 2.5/2.6 changes
    default session handling, an `Mcp-Session-Id` may start being issued and the
    "stateless" statement in `AGENTS.md` becomes wrong.
 2. **Era negotiation** — the 2025-era carve-out for `delete_attachment` is
@@ -76,7 +77,7 @@ and confirm a 2025-era request still gets a 405 on `GET`.
 
 ## Acceptance Criteria
 
-- [ ] `cd server && npm ls @modelcontextprotocol/server @modelcontextprotocol/client` resolves to 2.5.0
+- [ ] `cd server && npm ls @modelcontextprotocol/server @modelcontextprotocol/client` resolves to 2.6.0
 - [ ] `cd server && npm test` passes (640 tests at time of writing)
 - [ ] `tools/list` over the real transport returns the same tool set
 - [ ] A `delete_attachment` elicitation still completes and deletes
