@@ -2,7 +2,7 @@
 
 - **Priority:** p2
 - **Created:** 2026-10-15
-- **Category:** cleanup (follow-up to the status removal in docs/plans/2026-10-14-0733-refactor-remove-legacy-status-plan.md)
+- **Category:** cleanup (follow-up to the status removal in the 2026-10-14 remove-legacy-status plan, removed from the repo; see git history)
 
 ## Problem
 

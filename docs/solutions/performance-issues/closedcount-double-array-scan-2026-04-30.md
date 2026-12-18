@@ -72,6 +72,6 @@ const closedCount = computed(() => {
 ## Related Issues
 
 - Origin: code review `.context/compound-engineering/ce-code-review/20260425-014645-369bc251/`
-- Plan: `docs/plans/2026-04-24-001-feat-rejected-archive-and-quiet-plan.md`
+- Plan: `2026-04-24-001-feat-rejected-archive-and-quiet-plan.md` (removed from the repo; see git history)
 - Todo: `todos/complete/068-complete-p3-closedCount-double-scan.md`
 - Related: `todos/complete/062-complete-p2-feat-closed-column-review-fixes.md` (#8)
