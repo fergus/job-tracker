@@ -101,5 +101,5 @@ Not up for re-decision in the brainstorm.
   shipped as `ContactPanel`. Its idea 3 (put people on the board you already
   read) is the road not taken by D1 and is worth re-reading before the
   brainstorm re-opens it.
-- `docs/plans/2026-08-12-001-feat-follow-up-date-plan.md` - follow-up dates for
+- `2026-08-12-001-feat-follow-up-date-plan.md` (plan, removed from the repo; see git history) - follow-up dates for
   applications, requirements-only. D2 keeps the two separate.
