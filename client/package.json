@@ -1,6 +1,6 @@
 {
     "name": "job-tracker-client",
-    "version": "0.29.4",
+    "version": "0.29.5",
     "private": true,
     "type": "module",
     "scripts": {
@@ -17,7 +17,7 @@
         "dompurify": "^3.5.1",
         "marked": "^18.3.0",
         "morgan": "^1.12.1",
-        "vue": "^3.5.47",
+        "vue": "^3.5.48",
         "vuedraggable": "^4.1.0"
     },
     "devDependencies": {
@@ -30,7 +30,7 @@
         "globals": "^17.14.0",
         "sharp": "^0.35.6",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.2",
+        "vite": "^8.4.4",
         "vue-eslint-parser": "^10.4.2"
     }
 }
