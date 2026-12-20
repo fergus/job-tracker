@@ -1,9 +1,11 @@
 # Residual Review Findings — feat/live-refresh-connection-feedback
 
 Source run: `ce-code-review` run `20260808-043916-8bfe8163`, 8 reviewers, base `eaf2c2b`.
-Findings fixed during the run are omitted; everything below is unresolved.
+Findings fixed during the run are omitted; everything below was unresolved when it ended.
 
-No tracker sink was configured, so these are inlined verbatim — this file is the durable record.
+No tracker sink was configured, so these are inlined verbatim. The four P2 findings have since been
+moved to Linear (project Job Tracker Search), and each one notes its issue; the Linear issue is now
+the record for those. The P3 findings are still tracked only here.
 
 ## Reviewer coverage caveat
 
@@ -41,6 +43,7 @@ same-family roster missed a defect a different family caught on first read.
 ### P2 — A hung refetch permanently disables missed-change recovery
 
 - **File:** `client/src/App.vue:452`
+- **Tracked in:** Linear INT-162
 - **Reviewer:** reliability (confidence 75, gated_auto)
 - `refetchInFlight` is cleared in `finally`, but the underlying request has no timeout, so a
   hang never settles and the flag latches. Every later reconnect then queues behind a fetch
@@ -51,6 +54,7 @@ same-family roster missed a defect a different family caught on first read.
 ### P2 — Silence-triggered reopen has no backoff or attempt cap
 
 - **File:** `client/src/composables/useLiveUpdates.js:140`
+- **Tracked in:** Linear INT-161
 - **Reviewer:** reliability (confidence 75, gated_auto)
 - The forced reopen fires from the recurring tick whenever the silence signal is set. Against a
   server that accepts connections but never pings, that repeats indefinitely with no spacing of
@@ -59,6 +63,7 @@ same-family roster missed a defect a different family caught on first read.
 ### P2 — Unhandled identity-call rejection leaves the board with no stream
 
 - **File:** `client/src/App.vue:527`
+- **Tracked in:** Linear INT-163
 - **Reviewer:** reliability (confidence 75, manual)
 - The mount path awaits the identity call before subscribing. If it rejects, the subscription
   never happens, so no tier ever escalates and the never-connected bar never appears — the
@@ -67,6 +72,7 @@ same-family roster missed a defect a different family caught on first read.
 ### P2 — Freshness orchestration sits in App.vue
 
 - **File:** `client/src/App.vue:386-513`
+- **Tracked in:** Linear INT-164
 - **Reviewer:** maintainability (confidence 75)
 - Roughly 130 lines of self-contained freshness/refetch glue accumulated across four authoring
   passes inside a component that also owns panel, kanban and settings state. Extracting it to a

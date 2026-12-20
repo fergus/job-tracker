@@ -92,5 +92,5 @@ function getSegments(app) {
 ## Related Issues
 
 - Origin: code review `.context/compound-engineering/ce-code-review/20260425-014645-369bc251/`
-- Plan: `docs/plans/2026-04-24-001-feat-rejected-archive-and-quiet-plan.md`
+- Plan: `2026-04-24-001-feat-rejected-archive-and-quiet-plan.md` (removed from the repo; see git history)
 - Todo: `todos/complete/067-complete-p3-timeline-stale-midnight-boundary.md`
