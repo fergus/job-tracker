@@ -1434,6 +1434,9 @@ async function save() {
         job_posting_url: form.job_posting_url,
         company_website_url: form.company_website_url,
         job_location: form.job_location,
+        // A cleared number input holds '', which the server refuses; null clears.
+        salary_min: form.salary_min === '' ? null : form.salary_min,
+        salary_max: form.salary_max === '' ? null : form.salary_max,
       })
       if (queuedFiles.value.length > 0) {
         await uploadAttachments(props.panelApp.id, queuedFiles.value)

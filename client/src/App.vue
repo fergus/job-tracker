@@ -579,10 +579,13 @@ function refreshOnFocus() {
 async function openPanel(app = null) {
     panelApp.value = app ?? {};
     showPanel.value = true;
-    if (!app?.id) return;
+    if (app?.id) await loadPanelDetail(app.id);
+}
+
+async function loadPanelDetail(id) {
     try {
-        const detail = await fetchApplication(app.id);
-        if (panelApp.value?.id === app.id) panelApp.value = detail;
+        const detail = await fetchApplication(id);
+        if (panelApp.value?.id === id) panelApp.value = detail;
     } catch (err) {
         toast.error("Error loading application: " + getErrorMessage(err));
     }
@@ -912,7 +915,10 @@ function syncOpenPanel(list) {
 
     const fresh = list.find((a) => a.id === openId);
     if (fresh) {
-        panelApp.value = fresh;
+        // List rows carry no linked contacts. Keep the ones showing until the
+        // full record arrives, or the People section empties.
+        panelApp.value = { ...fresh, contacts: panelApp.value.contacts };
+        loadPanelDetail(openId);
         return;
     }
     panelApp.value = null;

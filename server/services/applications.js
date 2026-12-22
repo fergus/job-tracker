@@ -371,8 +371,16 @@ function getApplication(userEmail, id, { isAdmin = false } = {}) {
     // Required lazily: contacts requires db, and requiring it at module scope
     // would create a cycle through the shared db module during startup.
     const { contactsForApplication } = require("./contacts");
+    // Clients swap this record in for its list row, so it carries the list's
+    // attachment_count too.
+    const { attachment_count } = db
+        .prepare(
+            "SELECT COUNT(*) AS attachment_count FROM attachments WHERE application_id = ?",
+        )
+        .get(row.id);
     return withFollowUp({
         ...withNotes,
+        attachment_count,
         contacts: contactsForApplication(row.id),
     });
 }

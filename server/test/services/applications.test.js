@@ -324,6 +324,18 @@ describe("services/applications", () => {
             assert.equal(result.notes.length, 1);
         });
 
+        test("carries attachment_count, as list rows do", () => {
+            const app = createApplication(TEST_EMAIL, {
+                company_name: "Acme",
+                role_title: "Engineer",
+            });
+            assert.equal(getApplication(TEST_EMAIL, app.id).attachment_count, 0);
+            db.prepare(
+                "INSERT INTO attachments (application_id, original_filename, stored_filename, file_size) VALUES (?, ?, ?, ?)",
+            ).run(app.id, "cv.pdf", "stored-count.pdf", 1);
+            assert.equal(getApplication(TEST_EMAIL, app.id).attachment_count, 1);
+        });
+
         test("returns 404 for unknown app", () => {
             assert.throws(
                 () => getApplication(TEST_EMAIL, 999999),
