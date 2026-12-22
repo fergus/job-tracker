@@ -5,8 +5,7 @@
     same way, so no tier is distinguished by colour or position (R15), and
     there is no dot or icon (R18).
 
-    Hidden below the `sm` breakpoint (R17): that is a viewport rule, not the
-    `compactHeader` preference. The bar is the only surface on mobile.
+    Hidden below the `sm` breakpoint (R17). The bar is the only surface on mobile.
   -->
   <!--
     The slot is always present and holds the width of the longest everyday

@@ -125,7 +125,7 @@ router.get("/:id/context", (req, res) => {
             .get(existing.user_email);
 
         res.json({
-            application: svc.toApiRecord(existing),
+            application: existing,
             notes,
             attachments,
             profile: profile || null,
@@ -232,11 +232,9 @@ router.post("/:id/cv", upload.single("cv"), (req, res) => {
     });
 
     res.json(
-        svc.toApiRecord(
-            db
-                .prepare("SELECT * FROM applications WHERE id = ?")
-                .get(req.params.id),
-        ),
+        db
+            .prepare("SELECT * FROM applications WHERE id = ?")
+            .get(req.params.id),
     );
 });
 
@@ -306,11 +304,9 @@ router.post("/:id/cover-letter", upload.single("cover_letter"), (req, res) => {
     });
 
     res.json(
-        svc.toApiRecord(
-            db
-                .prepare("SELECT * FROM applications WHERE id = ?")
-                .get(req.params.id),
-        ),
+        db
+            .prepare("SELECT * FROM applications WHERE id = ?")
+            .get(req.params.id),
     );
 });
 

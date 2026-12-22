@@ -140,7 +140,7 @@ All application state lives as a flat `applications` ref in `App.vue`. There is 
 
 The board is keyed on `stage` and `state`, never on a status: open records sit in the Interested, Applied, Responded and Interview columns (the last holds interview and offer), and one Closed column holds every closed record with its close reason shown on the card. A drop on Closed opens `CloseReasonPicker` (all seven reasons; Escape returns the card to its column and saves nothing); a closed card dropped on an open column reopens at that stage. The application panel's stage bar offers the five open stages plus Close, which opens the same picker, so Accepted is reached as a close reason. Undo on both surfaces restores the previous stage, state and reason through `updateApplication`.
 
-UI preferences are stored in `localStorage` — `compactHeader` (`jobtracker_compact_header`, initialised from viewport width), the show-closed toggle and the timeline sort. The section (Today/Pipeline/People) and the lens (Board/Timeline) are **not** persisted: both reset to Today, with Pipeline on Board, on reload.
+UI preferences are stored in `localStorage` — the show-closed toggle and the timeline sort. The section (Today/Pipeline/People) and the lens (Board/Timeline) are **not** persisted: both reset to Today, with Pipeline on Board, on reload.
 
 ### Event Flow
 

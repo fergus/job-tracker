@@ -302,7 +302,6 @@ const toast = useToast();
 
 const version = __APP_VERSION__;
 
-const COMPACT_KEY = "jobtracker_compact_header";
 const SHOW_CLOSED_KEY = "jobtracker_show_closed";
 
 
@@ -324,7 +323,6 @@ const currentUser = ref(null);
 const showAllUsers = ref(false);
 const showSettings = ref(false);
 const contactId = ref(null);
-const compactHeader = ref(false);
 const logoTrigger = ref(0);
 const writeVersion = ref(0);
 const dragActive = ref(false);
@@ -1018,8 +1016,6 @@ function handleRemoteChange(evt) {
 }
 
 onMounted(async () => {
-    const isMobile = window.innerWidth < 768;
-    compactHeader.value = storageGetBool(COMPACT_KEY, isMobile);
     document.addEventListener("visibilitychange", refreshOnFocus);
     document.addEventListener("keydown", handleGlobalKeydown);
     currentUser.value = await fetchMe();
