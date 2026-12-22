@@ -274,15 +274,21 @@ import LogoBuild from "./components/LogoBuild.vue";
 import FreshnessSlot from "./components/FreshnessSlot.vue";
 import FreshnessBar from "./components/FreshnessBar.vue";
 import { defineAsyncComponent } from 'vue'
-import KanbanBoard from "./components/KanbanBoard.vue";
 import SectionNav from "./components/SectionNav.vue";
 import PeopleView from "./components/PeopleView.vue";
 import TodayView from "./components/TodayView.vue";
 import { todayItemKey } from "./utils/todayGroups.js";
 import TimelineView from "./components/TimelineView.vue";
-import SettingsPanel from "./components/SettingsPanel.vue";
 import ToastContainer from "./components/ToastContainer.vue";
 import HeaderSearch from "./components/HeaderSearch.vue";
+
+// Today is home, so the board and its drag library load after startup.
+const loadBoard = () => import("./components/KanbanBoard.vue");
+const KanbanBoard = defineAsyncComponent(loadBoard);
+
+const SettingsPanel = defineAsyncComponent(() =>
+    import("./components/SettingsPanel.vue")
+);
 
 const ApplicationPanel = defineAsyncComponent(() =>
     import("./components/ApplicationPanel.vue")
@@ -1021,6 +1027,9 @@ onMounted(async () => {
     // through the reconnect path so it waits out a drag, drops a response for
     // a stale scope, and reconciles an open panel.
     dayRollover = useDayRollover(requestReconnectRefetch);
+    // Fetched ahead of need so opening Pipeline does not wait on it. A failure
+    // here is harmless: opening the board tries again.
+    loadBoard().catch(() => {});
 });
 
 onUnmounted(() => {
