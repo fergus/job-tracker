@@ -296,7 +296,9 @@
             <div>
               <label class="block text-xs font-medium text-ink-3 mb-1">Min Salary</label>
               <input
-                v-model="form.salary_min"
+                ref="salaryMinInput"
+                :value="form.salary_min"
+                @input="setSalary('salary_min', $event)"
                 type="number"
                 placeholder="—"
                 class="w-full border border-line bg-raised rounded-lg px-2.5 py-1.5 text-sm text-ink focus:ring-2 focus:ring-accent focus:border-accent outline-hidden"
@@ -305,7 +307,9 @@
             <div>
               <label class="block text-xs font-medium text-ink-3 mb-1">Max Salary</label>
               <input
-                v-model="form.salary_max"
+                ref="salaryMaxInput"
+                :value="form.salary_max"
+                @input="setSalary('salary_max', $event)"
                 type="number"
                 placeholder="—"
                 class="w-full border border-line bg-raised rounded-lg px-2.5 py-1.5 text-sm text-ink focus:ring-2 focus:ring-accent focus:border-accent outline-hidden"
@@ -1259,6 +1263,36 @@ watch(() => props.panelApp?.id, (newId) => {
   }
 })
 
+const salaryMinInput = ref(null)
+const salaryMaxInput = ref(null)
+
+// Not v-model: on blur it blanks text the browser cannot parse, which would then
+// look like a cleared box and slip past the check in save().
+function setSalary(key, event) {
+  const { value } = event.target
+  form[key] = value === '' ? '' : Number(value)
+}
+
+const storedSalary = (key) => props.panelApp?.[key] ?? ''
+
+// A salary changed elsewhere reaches the box unless the user has edited it, so
+// saving another field cannot put the old value back.
+for (const key of ['salary_min', 'salary_max']) {
+  watch(() => storedSalary(key), (next, prev) => {
+    if (form[key] === prev) form[key] = next
+  })
+}
+
+// Only what the user changed. A cleared box holds '', which the server refuses;
+// null clears.
+function salaryEdits() {
+  const edits = {}
+  for (const key of ['salary_min', 'salary_max']) {
+    if (form[key] !== storedSalary(key)) edits[key] = form[key] === '' ? null : form[key]
+  }
+  return edits
+}
+
 function isDirty() {
   if (queuedFiles.value.length > 0) return true
   const a = props.panelApp || {}
@@ -1424,6 +1458,11 @@ async function save() {
     toast.error('Company name and role title are required.')
     return
   }
+  // The browser reports text it cannot parse as '', which would clear the salary.
+  if ([salaryMinInput, salaryMaxInput].some((input) => input.value?.validity.badInput)) {
+    toast.error('Salary must be a single number.')
+    return
+  }
   saving.value = true
   try {
     if (isEdit.value) {
@@ -1434,6 +1473,7 @@ async function save() {
         job_posting_url: form.job_posting_url,
         company_website_url: form.company_website_url,
         job_location: form.job_location,
+        ...salaryEdits(),
       })
       if (queuedFiles.value.length > 0) {
         await uploadAttachments(props.panelApp.id, queuedFiles.value)

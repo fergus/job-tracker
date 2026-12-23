@@ -10,6 +10,13 @@ export default defineConfig({
     '__APP_VERSION__': JSON.stringify(version)
   },
   plugins: [vue(), tailwindcss()],
+  resolve: {
+    alias: [
+      // The published builds are UMD: they require() all of Vue, which pulls the
+      // template compiler into the bundle. The ESM source avoids that.
+      { find: /^vuedraggable$/, replacement: 'vuedraggable/src/vuedraggable.js' }
+    ]
+  },
   server: {
     proxy: {
       '/api': 'http://localhost:3000'

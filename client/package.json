@@ -16,7 +16,6 @@
         "axios": "^1.21.1",
         "dompurify": "^3.5.1",
         "marked": "^18.3.0",
-        "morgan": "^1.12.1",
         "vue": "^3.5.48",
         "vuedraggable": "^4.1.0"
     },

@@ -273,16 +273,37 @@ import {
 import LogoBuild from "./components/LogoBuild.vue";
 import FreshnessSlot from "./components/FreshnessSlot.vue";
 import FreshnessBar from "./components/FreshnessBar.vue";
-import { defineAsyncComponent } from 'vue'
-import KanbanBoard from "./components/KanbanBoard.vue";
+import { defineAsyncComponent, h } from 'vue'
 import SectionNav from "./components/SectionNav.vue";
 import PeopleView from "./components/PeopleView.vue";
 import TodayView from "./components/TodayView.vue";
 import { todayItemKey } from "./utils/todayGroups.js";
 import TimelineView from "./components/TimelineView.vue";
-import SettingsPanel from "./components/SettingsPanel.vue";
 import ToastContainer from "./components/ToastContainer.vue";
 import HeaderSearch from "./components/HeaderSearch.vue";
+
+// Today is home, so the board and its drag library load after startup.
+const loadBoard = () => import("./components/KanbanBoard.vue");
+// A tab left open across a deploy asks for a chunk that is gone, so a failed
+// load has to say so rather than leave a blank view.
+const KanbanBoard = defineAsyncComponent({
+    loader: loadBoard,
+    errorComponent: () =>
+        h(
+            "p",
+            { role: "alert", class: "p-6 text-sm text-ink-3" },
+            "Could not load the board. Reload the page and try again.",
+        ),
+});
+
+const SettingsPanel = defineAsyncComponent({
+    loader: () => import("./components/SettingsPanel.vue"),
+    onError(_err, _retry, fail) {
+        showSettings.value = false;
+        toast.error("Could not load Settings. Reload the page and try again.");
+        fail();
+    },
+});
 
 const ApplicationPanel = defineAsyncComponent(() =>
     import("./components/ApplicationPanel.vue")
@@ -296,7 +317,6 @@ const toast = useToast();
 
 const version = __APP_VERSION__;
 
-const COMPACT_KEY = "jobtracker_compact_header";
 const SHOW_CLOSED_KEY = "jobtracker_show_closed";
 
 
@@ -318,7 +338,6 @@ const currentUser = ref(null);
 const showAllUsers = ref(false);
 const showSettings = ref(false);
 const contactId = ref(null);
-const compactHeader = ref(false);
 const logoTrigger = ref(0);
 const writeVersion = ref(0);
 const dragActive = ref(false);
@@ -573,10 +592,20 @@ function refreshOnFocus() {
 async function openPanel(app = null) {
     panelApp.value = app ?? {};
     showPanel.value = true;
-    if (!app?.id) return;
+    if (app?.id) await loadPanelDetail(app.id);
+}
+
+// Counts fetches of the open record, so a slow response cannot overwrite what a
+// later one already put in the panel.
+let panelFetchSeq = 0;
+
+async function loadPanelDetail(id) {
+    const seq = ++panelFetchSeq;
     try {
-        const detail = await fetchApplication(app.id);
-        if (panelApp.value?.id === app.id) panelApp.value = detail;
+        const detail = await fetchApplication(id);
+        if (panelApp.value?.id === id && seq === panelFetchSeq) {
+            panelApp.value = detail;
+        }
     } catch (err) {
         toast.error("Error loading application: " + getErrorMessage(err));
     }
@@ -712,6 +741,7 @@ async function handlePanelSaved() {
 }
 
 async function refreshApplication(id) {
+    const seq = panelApp.value?.id === id ? ++panelFetchSeq : null;
     try {
         const updated = await fetchApplication(id);
         const idx = applications.value.findIndex((a) => a.id === id);
@@ -724,7 +754,7 @@ async function refreshApplication(id) {
         } else {
             applications.value = [...applications.value, updated];
         }
-        if (panelApp.value?.id === id) {
+        if (panelApp.value?.id === id && seq === panelFetchSeq) {
             panelApp.value = updated;
         }
     } catch (err) {
@@ -906,7 +936,10 @@ function syncOpenPanel(list) {
 
     const fresh = list.find((a) => a.id === openId);
     if (fresh) {
-        panelApp.value = fresh;
+        // List rows carry no linked contacts. Keep the ones showing until the
+        // full record arrives, or the People section empties.
+        panelApp.value = { ...fresh, contacts: panelApp.value.contacts };
+        loadPanelDetail(openId);
         return;
     }
     panelApp.value = null;
@@ -1006,8 +1039,6 @@ function handleRemoteChange(evt) {
 }
 
 onMounted(async () => {
-    const isMobile = window.innerWidth < 768;
-    compactHeader.value = storageGetBool(COMPACT_KEY, isMobile);
     document.addEventListener("visibilitychange", refreshOnFocus);
     document.addEventListener("keydown", handleGlobalKeydown);
     currentUser.value = await fetchMe();
@@ -1021,6 +1052,9 @@ onMounted(async () => {
     // through the reconnect path so it waits out a drag, drops a response for
     // a stale scope, and reconciles an open panel.
     dayRollover = useDayRollover(requestReconnectRefetch);
+    // Fetched ahead of need so opening Pipeline does not wait on it. A failure
+    // here is harmless: opening the board tries again.
+    loadBoard().catch(() => {});
 });
 
 onUnmounted(() => {

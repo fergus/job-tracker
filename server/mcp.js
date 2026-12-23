@@ -997,7 +997,7 @@ function createMcpServer(skills, era) {
                             type: "text",
                             text: JSON.stringify(
                                 {
-                                    application: svc.toApiRecord(app),
+                                    application: app,
                                     notes,
                                     attachments,
                                     profile: profile || null,

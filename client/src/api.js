@@ -30,34 +30,6 @@ export function updateApplication(id, data) {
     return api.put(`/applications/${id}`, data).then((r) => r.data);
 }
 
-export function uploadCV(id, file) {
-    const formData = new FormData();
-    formData.append("cv", file);
-    return api
-        .post(`/applications/${id}/cv`, formData, {
-            headers: { "Content-Type": "multipart/form-data" },
-        })
-        .then((r) => r.data);
-}
-
-export function getCVUrl(id) {
-    return `/api/applications/${id}/cv`;
-}
-
-export function uploadCoverLetter(id, file) {
-    const formData = new FormData();
-    formData.append("cover_letter", file);
-    return api
-        .post(`/applications/${id}/cover-letter`, formData, {
-            headers: { "Content-Type": "multipart/form-data" },
-        })
-        .then((r) => r.data);
-}
-
-export function getCoverLetterUrl(id) {
-    return `/api/applications/${id}/cover-letter`;
-}
-
 export function createNote(appId, { stage, content }) {
     return api
         .post(`/applications/${appId}/notes`, { stage, content })
@@ -184,10 +156,6 @@ export function createContact(data) {
 
 export function updateContact(id, data) {
   return api.put(`/contacts/${id}`, data).then((r) => r.data)
-}
-
-export function deleteContact(id) {
-  return api.delete(`/contacts/${id}`).then((r) => r.data)
 }
 
 export function linkContact(contactId, applicationId, relation) {

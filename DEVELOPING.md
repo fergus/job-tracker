@@ -390,7 +390,7 @@ A contact carries an optional `linkedin_url` (an `http` or `https` address, at m
 
 All application state lives in `App.vue` as a flat `applications` ref. Child components receive data via props and communicate back via events. There is no Vuex/Pinia store.
 
-UI preferences (`compactHeader`, default view) are initialised in `onMounted` based on viewport width and a `localStorage` key (`jobtracker_compact_header`), so they persist across refreshes without any server involvement.
+UI preferences (the show-closed toggle, the timeline sort) are kept in `localStorage`, so they persist across refreshes without any server involvement.
 
 ### Event flow
 

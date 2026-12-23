@@ -17,29 +17,40 @@ function instanceTimezone() {
     return process.env.INSTANCE_TIMEZONE || process.env.TZ || "UTC";
 }
 
+function calendarFormatter(timeZone) {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    });
+}
+
+// Building a formatter costs far more than using one, and list endpoints
+// classify every row, so each zone's formatter is built once and kept.
+const formatters = new Map();
+
+function formatterFor(tz) {
+    let formatter = formatters.get(tz);
+    if (!formatter) {
+        try {
+            formatter = calendarFormatter(tz);
+        } catch {
+            // An invalid zone must not take the server down or silently shift
+            // every date: fall back to UTC.
+            formatter = calendarFormatter("UTC");
+        }
+        formatters.set(tz, formatter);
+    }
+    return formatter;
+}
+
 // Today's calendar date in the instance timezone, as YYYY-MM-DD.
 // Intl is used rather than date arithmetic because it handles DST and the
 // offset-date boundary that AE1 of the follow-up plan turns on: 00:30 on the
 // 13th in Sydney is still the 12th in UTC, and the answer must be the 13th.
 function todayInInstanceZone(now = new Date()) {
-    const tz = instanceTimezone();
-    try {
-        return new Intl.DateTimeFormat("en-CA", {
-            timeZone: tz,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-        }).format(now);
-    } catch {
-        // An invalid zone must not take the server down or silently shift every
-        // date: fall back to UTC and let the caller's logs show the bad value.
-        return new Intl.DateTimeFormat("en-CA", {
-            timeZone: "UTC",
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-        }).format(now);
-    }
+    return formatterFor(instanceTimezone()).format(now);
 }
 
 // Normalise a stored value to a bare calendar date. Day granularity throughout:

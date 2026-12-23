@@ -228,13 +228,7 @@
 
 <script setup>
 import { reactive, watch, ref, computed, nextTick } from 'vue'
-// vuedraggable 4.1.0 produces a benign CSP eval violation in the browser console.
-// Sortable.js (bundled inside) uses `new Function("return this")()` as a global-object
-// fallback, which CSP's script-src blocks — but it's wrapped in try/catch and the
-// `window` fallback runs correctly, so drag behaviour is unaffected.
-// To eliminate the warning entirely, replace vuedraggable with a CSP-safe library
-// (e.g. @dnd-kit/core or native HTML5 drag events). Not worth the effort unless
-// vuedraggable is being replaced for another reason.
+// Resolves to the package's ESM source; see the alias in vite.config.js.
 import draggable from 'vuedraggable'
 import KanbanCard from './KanbanCard.vue'
 import ViewLensToggle from './ViewLensToggle.vue'

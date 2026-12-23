@@ -96,14 +96,6 @@ function rejectLegacyStatus(args) {
     }
 }
 
-// The one outbound shape for a record: the legacy column never leaves the
-// server, whichever surface the row is leaving through.
-function toApiRecord(row) {
-    if (!row) return row;
-    const { status: _legacyStatus, ...rest } = row;
-    return rest;
-}
-
 const LIMITS = {
     company_name: 200,
     role_title: 200,
@@ -135,7 +127,7 @@ function getOwnApp(id, userEmail) {
 // injectable for tests; callers mapping over rows must not pass the index.
 function withFollowUp(row, now = new Date()) {
     return {
-        ...toApiRecord(row),
+        ...row,
         follow_up_state: followUpState(row.next_action_at, now),
         follow_up_days: daysUntil(row.next_action_at, now),
     };
@@ -371,8 +363,16 @@ function getApplication(userEmail, id, { isAdmin = false } = {}) {
     // Required lazily: contacts requires db, and requiring it at module scope
     // would create a cycle through the shared db module during startup.
     const { contactsForApplication } = require("./contacts");
+    // Clients swap this record in for its list row, so it carries the list's
+    // attachment_count too.
+    const { attachment_count } = db
+        .prepare(
+            "SELECT COUNT(*) AS attachment_count FROM attachments WHERE application_id = ?",
+        )
+        .get(row.id);
     return withFollowUp({
         ...withNotes,
+        attachment_count,
         contacts: contactsForApplication(row.id),
     });
 }
@@ -950,7 +950,6 @@ module.exports = {
     STAGE_DATE_MAP,
     LEGACY_STATUS_MESSAGE,
     rejectLegacyStatus,
-    toApiRecord,
     getOwnApp,
     attachNotes,
     withFollowUp,
