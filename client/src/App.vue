@@ -273,7 +273,7 @@ import {
 import LogoBuild from "./components/LogoBuild.vue";
 import FreshnessSlot from "./components/FreshnessSlot.vue";
 import FreshnessBar from "./components/FreshnessBar.vue";
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, h } from 'vue'
 import SectionNav from "./components/SectionNav.vue";
 import PeopleView from "./components/PeopleView.vue";
 import TodayView from "./components/TodayView.vue";
@@ -284,11 +284,26 @@ import HeaderSearch from "./components/HeaderSearch.vue";
 
 // Today is home, so the board and its drag library load after startup.
 const loadBoard = () => import("./components/KanbanBoard.vue");
-const KanbanBoard = defineAsyncComponent(loadBoard);
+// A tab left open across a deploy asks for a chunk that is gone, so a failed
+// load has to say so rather than leave a blank view.
+const KanbanBoard = defineAsyncComponent({
+    loader: loadBoard,
+    errorComponent: () =>
+        h(
+            "p",
+            { role: "alert", class: "p-6 text-sm text-ink-3" },
+            "Could not load the board. Reload the page and try again.",
+        ),
+});
 
-const SettingsPanel = defineAsyncComponent(() =>
-    import("./components/SettingsPanel.vue")
-);
+const SettingsPanel = defineAsyncComponent({
+    loader: () => import("./components/SettingsPanel.vue"),
+    onError(_err, _retry, fail) {
+        showSettings.value = false;
+        toast.error("Could not load Settings. Reload the page and try again.");
+        fail();
+    },
+});
 
 const ApplicationPanel = defineAsyncComponent(() =>
     import("./components/ApplicationPanel.vue")
@@ -580,10 +595,17 @@ async function openPanel(app = null) {
     if (app?.id) await loadPanelDetail(app.id);
 }
 
+// Counts fetches of the open record, so a slow response cannot overwrite what a
+// later one already put in the panel.
+let panelFetchSeq = 0;
+
 async function loadPanelDetail(id) {
+    const seq = ++panelFetchSeq;
     try {
         const detail = await fetchApplication(id);
-        if (panelApp.value?.id === id) panelApp.value = detail;
+        if (panelApp.value?.id === id && seq === panelFetchSeq) {
+            panelApp.value = detail;
+        }
     } catch (err) {
         toast.error("Error loading application: " + getErrorMessage(err));
     }
@@ -719,6 +741,7 @@ async function handlePanelSaved() {
 }
 
 async function refreshApplication(id) {
+    const seq = panelApp.value?.id === id ? ++panelFetchSeq : null;
     try {
         const updated = await fetchApplication(id);
         const idx = applications.value.findIndex((a) => a.id === id);
@@ -731,7 +754,7 @@ async function refreshApplication(id) {
         } else {
             applications.value = [...applications.value, updated];
         }
-        if (panelApp.value?.id === id) {
+        if (panelApp.value?.id === id && seq === panelFetchSeq) {
             panelApp.value = updated;
         }
     } catch (err) {
