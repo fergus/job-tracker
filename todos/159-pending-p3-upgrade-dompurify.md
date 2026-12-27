@@ -1,7 +1,7 @@
 # Upgrade `dompurify` 3.5.1 → 3.5.2 (client runtime)
 
 - **Priority:** p3
-- **Created:** 2026-12-20
+- **Created:** 2026-12-20 (versions refreshed 2026-12-27)
 - **Category:** Maintenance (npm, client runtime — sanitiser)
 - **Bump type:** patch (3.5.1 → 3.5.2)
 

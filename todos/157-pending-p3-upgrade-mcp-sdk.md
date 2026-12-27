@@ -1,7 +1,7 @@
 # Upgrade `@modelcontextprotocol/server` and `@modelcontextprotocol/client` 2.4.0 → 2.6.0 (server)
 
 - **Priority:** p3
-- **Created:** 2026-12-12 (versions refreshed 2026-12-18)
+- **Created:** 2026-12-12 (versions refreshed 2026-12-27)
 - **Category:** Maintenance (npm, server runtime — MCP)
 - **Bump type:** minor (2.4 → 2.6)
 
@@ -30,7 +30,7 @@ counterpart — the API tests use it to drive the server.
 
 | Package | Current | Latest |
 |---------|---------|--------|
-| `@modelcontextprotocol/server` | 2.4.0 | **2.6.0** |
+| `@modelcontextprotocol/server` | 2.6.0 (lockfile already resolves it; declared `^2.4.0`) | **2.6.0** |
 | `@modelcontextprotocol/client` | 2.4.0 | **2.6.0** |
 
 `npm audit` in `server/` reports 0 vulnerabilities, so this is a keep-current
