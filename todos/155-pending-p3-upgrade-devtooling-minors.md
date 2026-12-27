@@ -1,7 +1,7 @@
 # Upgrade dev-tooling minors — eslint, playwright and the client/server lint stack
 
 - **Priority:** p3
-- **Created:** 2026-12-04 (extended 2026-12-12 with `eslint` and `@playwright/test`; versions refreshed 2026-12-18)
+- **Created:** 2026-12-04 (extended 2026-12-12 with `eslint` and `@playwright/test`; versions refreshed 2026-12-27)
 - **Category:** Maintenance (npm, dev tooling)
 
 ## Problem
@@ -20,17 +20,18 @@ client build). `@playwright/test` moved to 1.66.0 only in this week's check, and
 |---------|---------|--------|
 | `@vitejs/plugin-vue` | 6.0.11 | **6.1.2** |
 | `@playwright/test` | 1.65.2 | **1.66.1** |
+| `vite` | 8.4.4 | **8.4.6** (patch) |
 | `eslint` | 10.16.0 | **10.17.0** |
-| `eslint-plugin-vue` | 10.12.1 | **10.13.0** |
+| `eslint-plugin-vue` | 10.12.1 | **10.14.0** |
 | `vue-eslint-parser` | 10.4.2 | **10.5.1** |
-| `globals` | 17.14.0 | **17.15.0** |
+| `globals` | 17.14.0 | **17.15.1** |
 
 **server/**
 
 | Package | Current | Latest |
 |---------|---------|--------|
 | `eslint` | 10.16.0 | **10.17.0** |
-| `globals` | 17.14.0 | **17.15.0** |
+| `globals` | 17.14.0 | **17.15.1** |
 
 `vuedraggable` also appears in `npm outdated` (`current: 4.1.0`,
 `latest: 2.24.3`). That is **not** an update — the registry's `latest` tag points
@@ -40,8 +41,8 @@ latest".
 ## Proposed Solution
 
 ```bash
-cd client && npm install -D @vitejs/plugin-vue@6.1.2 @playwright/test@1.66.1 eslint@10.17.0 eslint-plugin-vue@10.13.0 vue-eslint-parser@10.5.1 globals@17.15.0
-cd ../server && npm install -D eslint@10.17.0 globals@17.15.0
+cd client && npm install -D @vitejs/plugin-vue@6.1.2 vite@8.4.6 @playwright/test@1.66.1 eslint@10.17.0 eslint-plugin-vue@10.14.0 vue-eslint-parser@10.5.1 globals@17.15.1
+cd ../server && npm install -D eslint@10.17.0 globals@17.15.1
 cd .. && npm run build:client
 cd client && npm run lint
 cd server && npm run lint
@@ -61,7 +62,7 @@ narrow disable if it is noise.
 ## Acceptance Criteria
 
 - [ ] `cd client && npm ls @vitejs/plugin-vue @playwright/test eslint eslint-plugin-vue vue-eslint-parser globals` shows the new versions
-- [ ] `cd server && npm ls eslint globals` shows 10.17.0 / 17.15.0
+- [ ] `cd server && npm ls eslint globals` shows 10.17.0 / 17.15.1
 - [ ] `npm run build:client` succeeds from the project root
 - [ ] `cd client && npm run lint` passes
 - [ ] `cd server && npm run lint` passes
